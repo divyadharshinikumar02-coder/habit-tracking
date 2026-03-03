@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weekly Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .dashboard-container {
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        .summary-card {
+            background: white;
+            color: #333;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .habit-card {
+            background: white;
+            color: #333;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #eee;
+            border-radius: 10px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #2a5298;
+            width: 0%;
+            transition: 0.5s ease;
+        }
+
+        .logout-btn {
+            background: #ff4d4d;
+            width: 120px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <h2>Weekly Performance</h2>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+
+<div class="dashboard-container">
+
+    <!-- Summary -->
+    <div class="summary-card">
+        <h3>Overall Weekly Progress</h3>
+        <div class="progress-bar">
+            <div class="progress-fill" id="overallProgress"></div>
+        </div>
+        <p id="progressText"></p>
+    </div>
+
+    <!-- Habit Cards -->
+    <div id="habitCards"></div>
+
+</div>
+
+<script>
+
+let habits = JSON.parse(localStorage.getItem("submittedHabits")) || [];
+
+let container = document.getElementById("habitCards");
+
+let totalCompleted = 0;
+
+habits.forEach(habit => {
+
+    if(habit.completed) totalCompleted++;
+
+    let percent = (habit.streak / 7) * 100;
+
+    let card = document.createElement("div");
+    card.className = "habit-card";
+
+    card.innerHTML = `
+        <h4>${habit.name}</h4>
+        🔥 Streak: ${habit.streak} days
+        <div class="progress-bar">
+            <div class="progress-fill" style="width:${percent}%"></div>
+        </div>
+    `;
+
+    container.appendChild(card);
+});
+
+// Overall Progress
+let overallPercent = habits.length > 0 
+    ? (totalCompleted / habits.length) * 100 
+    : 0;
+
+document.getElementById("overallProgress").style.width = overallPercent + "%";
+document.getElementById("progressText").innerText =
+    Math.round(overallPercent) + "% Habits Completed This Week";
+
+</script>
+
+</body>
+</html>
+<div class="summary-card">
+    <h3>🏆 Weekly Achievement</h3>
+    <h2 id="achievementText"></h2>
+</div>

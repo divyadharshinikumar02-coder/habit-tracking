@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Habit Tracking App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <h2>Habit Tracking App</h2>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<div class="container">
+
+    <!-- Habit Selection -->
+    <div class="card-section">
+        <h3>Select Good Habits</h3>
+        <div id="habitOptions" class="habit-grid"></div>
+    </div>
+
+    <!-- Selected Habits -->
+    <div class="card-section">
+        <h3>Your Daily Habits</h3>
+        <ul id="habitList"></ul>
+    </div>
+
+    <!-- Progress Circle -->
+    <div class="card-section">
+        <h3>Today's Progress</h3>
+        <div class="circle">
+            <span id="progressText">0%</span>
+        </div>
+    </div>
+
+    <!-- Weekly Chart -->
+    <div class="card-section">
+        <h3>Weekly Performance</h3>
+        <canvas id="weeklyChart"></canvas>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
